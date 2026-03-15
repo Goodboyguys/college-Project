@@ -1,115 +1,87 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Voyage Slider</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Site</title>
 
-    <!-- Fonts -->
-    <link
-        href="https://api.fontshare.com/v2/css?f[]=archivo@100,200,300,400,500,600,700,800,900&f[]=clash-display@200,300,400,500,600,700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/myapp/static/css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
 
 </head>
 
 <body>
 
+    <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+
+            <a href="/" class="flex items-center space-x-3">
+                <img src="https://flowbite.com/docs/images/logo.svg" class="h-7">
+                <span class="self-center text-xl text-heading font-semibold">ShoeSite</span>
+            </a>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+
+                <a href="{% url 'cart' %}">
+                    <img src="{% static 'media/cart.svg' %}">
+                </a>
+
+                <a href="{% url 'login_view' %}">
+                    <img src="{% static 'media/person-fill.svg' %}">
+                </a>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <br><br>
+
     <h1 class="title-shop">SHOP</h1>
+
     <main class="main bd-grid">
-        <article class="card">
-            <div class="card__img">
-                <img src="https://i.postimg.cc/8PkwdTYd/image.png" alt="">
-            </div>
-            <div class="card__name">
-                <p>AIR ZOOM PEGASUS</p>
-            </div>
-            <div class="card__precis">
-                <a href="" class="card__icon"><ion-icon name="heart-outline"></ion-icon></a>
 
-                <div>
-                    <span class="card__preci card__preci--before">$990.00</span>
-                    <span class="card__preci card__preci--now">$749.00</span>
-                </div>
-                <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
-            </div>
-        </article>
+        {% for product in products %}
 
         <article class="card">
-            <div class="card__img">
-                <img src="https://i.postimg.cc/4dBHXR1Z/image.png" alt="">
-            </div>
-            <div class="card__name">
-                <p>AIR ZOOM PEGASUS</p>
-            </div>
-            <div class="card__precis">
-                <a href="" class="card__icon"><ion-icon name="heart-outline"></ion-icon></a>
-                <div>
-                    <span class="card__preci card__preci--before">$990.00</span>
-                    <span class="card__preci card__preci--now">$749.00</span>
-                </div>
-                <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
-            </div>
-        </article>
 
-        <article class="card">
             <div class="card__img">
-                <img src="https://i.postimg.cc/DfRL0nTy/image.png" alt="">
+                <img src="{{ product.image.url }}" alt="">
             </div>
+
             <div class="card__name">
-                <p>AIR ZOOM PEGASUS</p>
+                <p>{{ product.name }}</p>
             </div>
+
             <div class="card__precis">
-                <a href="" class="card__icon"><ion-icon name="heart-outline"></ion-icon></a>
+
+                <a href="" class="card__icon">
+                    <ion-icon name="heart-outline"></ion-icon>
+                </a>
 
                 <div>
-                    <span class="card__preci card__preci--before">$990.00</span>
-                    <span class="card__preci card__preci--now">$749.00</span>
+                    <span class="card__preci card__preci--before">${{ product.old_price }}</span>
+                    <span class="card__preci card__preci--now">${{ product.price }}</span>
                 </div>
-                <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
+
+                <!-- FIXED CART BUTTON -->
+                <a href="{% url 'add_to_cart' product.id %}" class="card__icon">
+                    <ion-icon name="cart-outline"></ion-icon>
+                </a>
+
             </div>
+
         </article>
 
-        <article class="card">
-            <div class="card__img">
-                <img src="https://i.postimg.cc/DfRL0nTy/image.png" alt="">
-            </div>
-            <div class="card__name">
-                <p>AIR ZOOM PEGASUS</p>
-            </div>
-            <div class="card__precis">
-                <a href="" class="card__icon"><ion-icon name="heart-outline"></ion-icon></a>
-
-                <div>
-                    <span class="card__preci card__preci--before">$990.00</span>
-                    <span class="card__preci card__preci--now">$749.00</span>
-                </div>
-                <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
-            </div>
-        </article>
-        <article class="card">
-            <div class="card__img">
-                <img src="https://i.postimg.cc/DfRL0nTy/image.png" alt="">
-            </div>
-            <div class="card__name">
-                <p>AIR ZOOM PEGASUS</p>
-            </div>
-            <div class="card__precis">
-                <a href="" class="card__icon"><ion-icon name="heart-outline"></ion-icon></a>
-
-                <div>
-                    <span class="card__preci card__preci--before">$990.00</span>
-                    <span class="card__preci card__preci--now">$749.00</span>
-                </div>
-                <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
-            </div>
-        </article>
+        {% endfor %}
 
     </main>
 
-    <!-- ICONS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/ionicons@5.0.0/dist/ionicons.js"></script>
+
 </body>
 
 </html>
